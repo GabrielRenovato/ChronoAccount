@@ -1,0 +1,61 @@
+<div class="min-h-screen relative overflow-hidden bg-gradient-to-br from-sky-900 via-blue-900 to-purple-900">
+
+    <!-- Background Animado (Blobs) -->
+    <div
+        class="absolute top-20 left-10 w-72 h-72 bg-sky-500/30 rounded-full blur-3xl animate-[float_6s_ease-in-out_infinite]">
+    </div>
+    <div
+        class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-[float_6s_ease-in-out_infinite] [animation-delay:2s]">
+    </div>
+    <div
+        class="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-400/20 rounded-full blur-2xl animate-[float_6s_ease-in-out_infinite] [animation-delay:4s]">
+    </div>
+
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-4 lg:p-8">
+        <div class="w-full max-w-6xl grid lg:grid-cols-2 gap-8 items-center">
+
+            <!-- Lado Esquerdo (Branding - Estático) -->
+            <div class="hidden lg:flex flex-col justify-center space-y-8 text-white px-12">
+                <div class="space-y-4">
+                    <h1 class="text-6xl font-bold leading-tight">
+                        <span class="block">Chrono</span>
+                        <span
+                            class="block bg-gradient-to-r from-sky-300 to-purple-300 bg-clip-text text-transparent">Account</span>
+                    </h1>
+                    <p class="text-xl text-sky-100">Gerencie seu tempo com inteligência e precisão</p>
+                </div>
+                <!-- ... (Resto dos ícones e stats mantidos iguais) ... -->
+            </div>
+
+            <!-- Lado Direito (Área Dinâmica) -->
+            <div class="w-full">
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl p-6 lg:p-8">
+
+                    <!-- Toggle de Componentes -->
+                    @if (isLoginMode()) {
+                    <app-login (toggle)="toggleMode()" />
+                    } @else {
+                    <app-registro (toggle)="toggleMode()" />
+                    }
+
+                    <!-- Social Login (Compartilhado) -->
+                    <div class="mt-6 text-center border-t border-white/10 pt-6">
+                        <p class="text-sm text-sky-300 mb-4">Ou continue com</p>
+                        <div class="flex gap-3 justify-center">
+                            <button
+                                class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 hover:scale-110 transition-all">
+                                <i class="pi pi-google text-xl text-white"></i>
+                            </button>
+                            <button
+                                class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 hover:scale-110 transition-all">
+                                <i class="pi pi-github text-xl text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

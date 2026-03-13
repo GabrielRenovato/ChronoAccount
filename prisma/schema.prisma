@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  transactions Transaction[]
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  description String
+  amount      Float    // Valor numérico
+  type        String   // 'income' ou 'expense'
+  category    String
+  date        DateTime // Data do vencimento/pagamento
+  status      String   @default("Pendente") // 'Pago' ou 'Pendente'
+  parentId    String?
+  parent      Transaction? @relation("Installments", fields: [parentId], references: [id])
+  children    Transaction[] @relation("Installments")
+  installmentNumber Int? // Parcela 1, 2, 3...
+  totalInstallments Int? // ...de 10
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

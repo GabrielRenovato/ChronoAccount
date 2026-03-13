@@ -1,0 +1,14 @@
+Criar Migration e Aplicar (O "Padrão Ouro")
+    npx prisma migrate dev --name adiciona_parcelas
+
+Gerar o Cliente (Typings)
+    npx prisma generate
+
+Ver/Editar o Banco Visualmente (Prisma Studio)
+    npx prisma studio
+
+Resetar Tudo (Botão de Pânico 🚨)
+    npx prisma migrate reset
+
+Push Rápido (Prototipagem)
+    npx prisma db push

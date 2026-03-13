@@ -1,12 +1,8 @@
-import { Component } from '@angular/core';
+import { RouteMeta } from '@analogjs/router';
 
-import { AnalogWelcome } from './analog-welcome';
+export const routeMeta: RouteMeta = {
+  redirectTo: '/home',
+  pathMatch: 'full',
+};
 
-@Component({
-  selector: 'app-home',
-  imports: [AnalogWelcome],
-  template: `
-     <app-analog-welcome/>
-  `,
-})
-export default class Home {}
+
